@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ИП Смирнова Т.И. — Проект WB «Последняя миля»</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{
+  --bg:#5e6578;--bg2:#666e82;
+  --card:#363c4a;--card2:#3d4354;--card3:#44495c;
+  --border:rgba(255,255,255,.1);--border2:rgba(255,255,255,.18);--border-h:rgba(91,142,245,.45);
+  --acc:#5b8ef5;--acc2:#7aaeff;
+  --gn:#34d399;--rd:#f87171;--am:#fbbf24;--tl:#2dd4bf;--pu:#a78bfa;
+  --tx:#eceef5;--tx2:#c2c9db;--tx3:#a8b0c8;
+  --sh:0 6px 24px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.07);
+  --sh-h:0 20px 56px rgba(0,0,0,.55),0 4px 16px rgba(91,142,245,.2),inset 0 1px 0 rgba(255,255,255,.12);
+  --tr:all .24s cubic-bezier(.4,0,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:15px}
+.topbar{background:linear-gradient(90deg,#4e5568,#555e72);border-bottom:1px solid rgba(255,255,255,.12);padding:0 32px;display:flex;align-items:center;position:sticky;top:0;z-index:200;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.logo-wrap{padding:12px 20px 12px 0;border-right:1px solid var(--border);margin-right:20px;flex-shrink:0}
+.logo-top{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin-bottom:2px}
+.logo-main{font-size:14px;font-weight:700;color:var(--tx);white-space:nowrap}
+.logo-main span{color:var(--acc2)}
+nav{display:flex;gap:1px;flex:1;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{background:none;border:none;color:var(--tx2);font-size:13px;font-weight:500;padding:18px 14px;cursor:pointer;border-bottom:2px solid transparent;transition:var(--tr);white-space:nowrap;flex-shrink:0}
+nav button:hover{color:var(--tx);background:rgba(255,255,255,.06)}
+nav button.active{color:var(--acc2);border-bottom-color:var(--acc2)}
+.bwarn{background:rgba(248,113,113,.18);color:var(--rd);font-size:10px;font-weight:700;padding:2px 6px;border-radius:8px;margin-left:4px;vertical-align:middle}
+.pbadge{margin-left:auto;background:rgba(91,142,245,.1);color:var(--acc2);font-size:12px;font-weight:500;padding:6px 12px;border-radius:20px;border:1px solid rgba(91,142,245,.25);white-space:nowrap;flex-shrink:0}
+.page{display:none;padding:24px 32px 52px;max-width:1380px}
+.page.active{display:block}
+.ptitle{font-size:22px;font-weight:700;color:var(--tx);margin-bottom:4px}
+.psub{font-size:11px;color:var(--tx3);margin-bottom:22px;text-transform:uppercase;letter-spacing:.07em}
+.sec-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--tx3);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.18)}
+.cc{background:linear-gradient(155deg,var(--card2) 0%,var(--card) 100%);border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:var(--sh);transition:var(--tr);cursor:default;position:relative;overflow:hidden}
+.cc::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);pointer-events:none}
+.cc:hover{transform:translateY(-5px) scale(1.012);box-shadow:var(--sh-h);border-color:var(--border-h);background:linear-gradient(155deg,var(--card3) 0%,var(--card2) 100%)}
+.hero-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+.hero{background:linear-gradient(145deg,var(--card3) 0%,var(--card) 100%);border:1px solid var(--border2);border-radius:16px;padding:20px 24px;box-shadow:0 8px 32px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.09);position:relative;overflow:hidden;transition:var(--tr);cursor:default}
+.hero::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);pointer-events:none}
+.hero-glow{position:absolute;bottom:-30px;right:-30px;width:110px;height:110px;border-radius:50%;opacity:.08;filter:blur(22px);transition:var(--tr)}
+.hero:hover .hero-glow{opacity:.2;transform:scale(1.5)}
+.hero.rev:hover{transform:translateY(-7px) scale(1.018);box-shadow:0 24px 64px rgba(0,0,0,.55),0 4px 16px rgba(91,142,245,.3),inset 0 1px 0 rgba(255,255,255,.14);border-color:rgba(91,142,245,.45)}
+.hero.loss:hover{transform:translateY(-7px) scale(1.018);box-shadow:0 24px 64px rgba(0,0,0,.55),0 4px 16px rgba(248,113,113,.25),inset 0 1px 0 rgba(255,255,255,.14);border-color:rgba(248,113,113,.4)}
+.hero-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--tx3);margin-bottom:14px}
+.hero-months{display:flex;gap:20px;align-items:flex-end;margin-bottom:12px}
+.hero-m{flex:1}
+.hero-m-lbl{font-size:10px;color:var(--tx3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em}
+.hero-m-val{font-size:28px;font-weight:800;line-height:1;letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.hero-arrow{font-size:20px;color:var(--tx3);padding-bottom:4px;align-self:flex-end;transition:transform .24s}
+.hero:hover .hero-arrow{transform:translateX(4px)}
+.hero-delta{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:4px 11px;border-radius:20px}
+.fines-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+.fine-card{background:linear-gradient(155deg,var(--card2) 0%,var(--card) 100%);border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:var(--sh);transition:var(--tr);cursor:default;position:relative;overflow:hidden}
+.fine-card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);pointer-events:none}
+.fine-card.fines-wbf:hover{transform:translateY(-5px) scale(1.012);box-shadow:0 18px 50px rgba(0,0,0,.5),0 4px 14px rgba(251,191,36,.18),inset 0 1px 0 rgba(255,255,255,.11);border-color:rgba(251,191,36,.4)}
+.fine-card.fines-det:hover{transform:translateY(-5px) scale(1.012);box-shadow:0 18px 50px rgba(0,0,0,.5),0 4px 14px rgba(248,113,113,.18),inset 0 1px 0 rgba(255,255,255,.11);border-color:rgba(248,113,113,.4)}
+.fine-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--tx3);margin-bottom:12px}
+.fine-months{display:flex;gap:16px;align-items:flex-end;margin-bottom:10px}
+.fine-m{flex:1}
+.fine-m-lbl{font-size:10px;font-weight:600;color:var(--tx3);margin-bottom:3px;text-transform:uppercase;letter-spacing:.05em}
+.fine-m-val{font-size:22px;font-weight:800;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.fine-arrow{font-size:18px;color:var(--tx3);padding-bottom:2px;align-self:flex-end;transition:transform .24s}
+.fine-card:hover .fine-arrow{transform:translateX(3px)}
+.fine-delta{display:inline-flex;font-size:11px;font-weight:700;padding:3px 9px;border-radius:14px}
+.fine-bar-row{display:flex;gap:8px;margin-top:12px;align-items:flex-end}
+.fine-bar-group{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.fine-bar-lbl{font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em;text-align:center}
+.fine-bars{display:flex;gap:3px;align-items:flex-end;height:50px;width:100%}
+.fb{flex:1;border-radius:3px 3px 0 0;min-height:3px}
+.fine-bar-val{font-size:10px;font-weight:600;color:var(--tx2);text-align:center}
+.krow{display:grid;gap:10px;margin-bottom:18px}
+.k6{grid-template-columns:repeat(6,1fr)}.k4{grid-template-columns:repeat(4,1fr)}.k5{grid-template-columns:repeat(5,1fr)}
+.kpi{background:linear-gradient(145deg,var(--card2) 0%,var(--card) 100%);border:1px solid var(--border);border-radius:12px;padding:14px 16px;box-shadow:0 4px 16px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06);transition:var(--tr);cursor:default;position:relative;overflow:hidden}
+.kpi::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);pointer-events:none}
+.kpi:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 14px 40px rgba(0,0,0,.5),0 3px 10px rgba(91,142,245,.15),inset 0 1px 0 rgba(255,255,255,.11);border-color:rgba(91,142,245,.35);background:linear-gradient(145deg,var(--card3) 0%,var(--card2) 100%)}
+.klabel{font-size:10px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}
+.kval{font-size:20px;font-weight:800;line-height:1;margin-bottom:5px;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.ksub{font-size:11px;color:var(--tx2)}
+.delta{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:2px 7px;border-radius:12px}
+.dup{background:rgba(52,211,153,.12);color:var(--gn)}.ddn{background:rgba(248,113,113,.12);color:var(--rd)}
+.cgrid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g21{grid-template-columns:2fr 1fr}
+.ctitle{font-size:14px;font-weight:600;color:var(--tx);margin-bottom:3px}
+.csub{font-size:11px;color:var(--tx3);margin-bottom:11px;letter-spacing:.02em}
+.cw{position:relative}
+.leg{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:9px}
+.li{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--tx2)}
+.ls{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.tblw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:9px 13px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--tx3);border-bottom:1px solid var(--border)}
+td{padding:9px 13px;border-bottom:1px solid rgba(255,255,255,.03);color:var(--tx);vertical-align:middle}
+tr:hover td{background:rgba(255,255,255,.04)}
+.tr{text-align:right}.tc{text-align:center}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:10px}
+.pr{background:rgba(248,113,113,.14);color:var(--rd)}.py{background:rgba(251,191,36,.12);color:var(--am)}
+.pg{background:rgba(52,211,153,.12);color:var(--gn)}.pb{background:rgba(91,142,245,.12);color:var(--acc2)}
+.neg{color:var(--rd);font-weight:700}.pos{color:var(--gn);font-weight:700}
+.viab-box{background:linear-gradient(135deg,rgba(52,211,153,.07) 0%,rgba(91,142,245,.05) 100%);border:1px solid rgba(52,211,153,.22);border-radius:14px;padding:20px 24px;margin-bottom:20px;box-shadow:var(--sh);position:relative;overflow:hidden;transition:var(--tr);cursor:default}
+.viab-box::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(52,211,153,.35),transparent);pointer-events:none}
+.viab-box:hover{transform:translateY(-4px);box-shadow:0 18px 50px rgba(0,0,0,.45),0 4px 16px rgba(52,211,153,.15);border-color:rgba(52,211,153,.4)}
+.viab-verdict{display:inline-flex;align-items:center;gap:8px;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.25);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;color:var(--gn);margin-bottom:10px;letter-spacing:.04em}
+.viab-title{font-size:16px;font-weight:800;color:var(--tx);margin-bottom:8px}
+.viab-text{font-size:13px;color:var(--tx2);line-height:1.7}
+.viab-cond{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.viab-tag{background:rgba(91,142,245,.1);border:1px solid rgba(91,142,245,.2);border-radius:8px;padding:4px 10px;font-size:11px;font-weight:600;color:var(--acc2)}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.rc{background:linear-gradient(155deg,var(--card2) 0%,var(--card) 100%);border:1px solid var(--border);border-radius:14px;padding:18px 20px;border-left:3px solid;box-shadow:0 6px 20px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06);position:relative;overflow:hidden;transition:var(--tr);cursor:default}
+.rc::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);pointer-events:none}
+.rc.crit{border-left-color:var(--rd)}.rc.hi{border-left-color:var(--am)}.rc.strat{border-left-color:var(--acc2)}.rc.opp{border-left-color:var(--tl)}
+.rc.crit:hover{transform:translateY(-5px) scale(1.01);box-shadow:0 18px 50px rgba(0,0,0,.5),0 4px 14px rgba(248,113,113,.18),inset 0 1px 0 rgba(255,255,255,.11);border-color:rgba(248,113,113,.5)}
+.rc.hi:hover{transform:translateY(-5px) scale(1.01);box-shadow:0 18px 50px rgba(0,0,0,.5),0 4px 14px rgba(251,191,36,.15),inset 0 1px 0 rgba(255,255,255,.11);border-color:rgba(251,191,36,.45)}
+.rc.strat:hover{transform:translateY(-5px) scale(1.01);box-shadow:0 18px 50px rgba(0,0,0,.5),0 4px 14px rgba(91,142,245,.2),inset 0 1px 0 rgba(255,255,255,.11);border-color:rgba(91,142,245,.5)}
+.rc.opp:hover{transform:translateY(-5px) scale(1.01);box-shadow:0 18px 50px rgba(0,0,0,.5),0 4px 14px rgba(45,212,191,.15),inset 0 1px 0 rgba(255,255,255,.11);border-color:rgba(45,212,191,.4)}
+.rc.rful{grid-column:1 / -1}
+.rhead{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.rico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.rico.crit{background:rgba(248,113,113,.12)}.rico.hi{background:rgba(251,191,36,.1)}.rico.strat{background:rgba(91,142,245,.1)}.rico.opp{background:rgba(45,212,191,.08)}
+.rpri{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.rpri.crit{color:var(--rd)}.rpri.hi{color:var(--am)}.rpri.strat{color:var(--acc2)}.rpri.opp{color:var(--tl)}
+.rtitle{font-size:14px;font-weight:700;color:var(--tx);margin-bottom:8px;line-height:1.35}
+.rtext{font-size:12px;color:var(--tx2);line-height:1.68;margin-bottom:10px}
+.role-box{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:9px;padding:10px 14px;margin-bottom:8px;transition:var(--tr)}
+.role-box:hover{background:rgba(255,255,255,.07);border-color:var(--border2);transform:translateX(3px)}
+.role-hd{display:flex;align-items:center;gap:7px;margin-bottom:7px;flex-wrap:wrap}
+.role-badge{background:rgba(91,142,245,.15);border:1px solid rgba(91,142,245,.25);border-radius:6px;padding:2px 8px;font-size:10px;font-weight:700;color:var(--acc2);white-space:nowrap}
+.role-name{font-size:12px;font-weight:600;color:var(--tx)}
+.role-action{font-size:12px;color:var(--tx2);line-height:1.6;padding:1px 0;display:flex;gap:5px}
+.role-action::before{content:'→';color:var(--acc2);flex-shrink:0}
+.rmtag{display:inline-block;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:6px;padding:2px 8px;font-size:11px;font-weight:600;color:var(--tx);margin-right:4px;margin-top:5px}
+.improw{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.impi{flex:1;min-width:110px;background:rgba(0,0,0,.18);border:1px solid var(--border);border-radius:8px;padding:9px 12px;transition:var(--tr)}
+.impi:hover{background:rgba(0,0,0,.28);border-color:var(--border2);transform:translateY(-2px)}
+.implbl{font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.impval{font-size:15px;font-weight:800}
+.impval.red{color:var(--rd)}.impval.green{color:var(--gn)}.impval.amber{color:var(--am)}
+@media(max-width:900px){.topbar{padding:0 14px}.pbadge{display:none}.page{padding:18px 14px 48px}.hero-row{grid-template-columns:1fr 1fr;gap:10px}.fines-grid{gap:10px}.krow.k6{grid-template-columns:repeat(3,1fr)}.krow.k4{grid-template-columns:repeat(2,1fr)}.cgrid.g2,.cgrid.g21,.cgrid.g3{grid-template-columns:1fr}.rgrid{grid-template-columns:1fr}.improw{flex-direction:column}}
+@media(max-width:620px){.topbar{padding:0 10px;flex-wrap:wrap}.logo-main{font-size:13px}nav button{padding:12px 9px;font-size:12px}.page{padding:14px 10px 44px}.ptitle{font-size:18px}.hero-row{grid-template-columns:1fr}.fines-grid{grid-template-columns:1fr}.hero-m-val{font-size:22px}.fine-m-val{font-size:18px}.krow.k6{grid-template-columns:repeat(2,1fr)}.krow.k4{grid-template-columns:repeat(2,1fr)}.kval{font-size:17px}.cgrid.g2,.cgrid.g21{grid-template-columns:1fr}.rgrid{grid-template-columns:1fr}th,td{padding:6px 8px;font-size:12px}}
+@media(max-width:400px){nav button{padding:11px 7px;font-size:11px}.logo-top{display:none}.krow.k6{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="logo-wrap"><div class="logo-top">ИП Смирнова Т.И.</div><div class="logo-main">Проект WB <span>«Последняя миля»</span></div></div>
+  <nav>
+    <button class="active" onclick="go('overview',this)">Обзор</button>
+    <button onclick="go('pnl',this)">P&amp;L и расходы</button>
+    <button onclick="go('drivers',this)">Водители<span class="bwarn">!</span></button>
+    <button onclick="go('defects',this)">Удержания и брак</button>
+    <button onclick="go('recs',this)">Рекомендации</button>
+  </nav>
+  <div class="pbadge">Март — Апрель 2026</div>
+</div>
+
+<div id="page-overview" class="page active">
+  <div class="ptitle">Управленческий дашборд</div>
+  <div class="psub">Операционные показатели · метод начисления · март и апрель 2026</div>
+  <div class="sec-label">Финансовый результат</div>
+  <div class="hero-row">
+    <div class="hero rev"><div class="hero-glow" style="background:#5b8ef5"></div><div class="hero-label">Выручка (начисление)</div><div class="hero-months"><div class="hero-m"><div class="hero-m-lbl">Март 26</div><div class="hero-m-val" style="color:var(--acc2)">4.08 млн ₽</div></div><div class="hero-arrow">→</div><div class="hero-m"><div class="hero-m-lbl">Апрель 26</div><div class="hero-m-val" style="color:var(--acc2)">4.53 млн ₽</div></div></div><span class="hero-delta dup">▲ +11.1% к марту</span></div>
+    <div class="hero loss"><div class="hero-glow" style="background:#f87171"></div><div class="hero-label">Чистая прибыль / убыток</div><div class="hero-months"><div class="hero-m"><div class="hero-m-lbl">Март 26</div><div class="hero-m-val" style="color:var(--am)">−208 тыс. ₽</div></div><div class="hero-arrow" style="color:var(--rd)">→</div><div class="hero-m"><div class="hero-m-lbl">Апрель 26</div><div class="hero-m-val" style="color:var(--rd)">−674 тыс. ₽</div></div></div><span class="hero-delta ddn">▼ убыток вырос в 3.2×  ·  −14.9% рент.</span></div>
+  </div>
+  <div class="sec-label" style="margin-top:6px">Штрафы WB и удержания по браку</div>
+  <div class="fines-grid">
+    <div class="fine-card fines-wbf">
+      <div class="fine-title">Штрафы WB (кассовые списания)</div>
+      <div class="fine-months"><div class="fine-m"><div class="fine-m-lbl">Март 26</div><div class="fine-m-val" style="color:var(--am)">282 178 ₽</div></div><div class="fine-arrow">→</div><div class="fine-m"><div class="fine-m-lbl">Апрель 26</div><div class="fine-m-val" style="color:var(--gn)">164 619 ₽</div></div></div>
+      <span class="fine-delta dup" style="margin-bottom:14px;display:inline-flex">▼ −41.7% — штрафы снижаются</span>
+      <div style="font-size:10px;color:var(--tx3);margin-bottom:8px;margin-top:10px">По типам нарушений, ₽</div>
+      <div class="fine-bar-row">
+        <div class="fine-bar-group"><div class="fine-bars"><div class="fb" style="background:rgba(91,142,245,.7);height:100%"></div><div class="fb" style="background:rgba(251,191,36,.7);height:49%"></div></div><div class="fine-bar-lbl">Опоздание</div><div class="fine-bar-val">249 / 123 тыс.</div></div>
+        <div class="fine-bar-group"><div class="fine-bars"><div class="fb" style="background:rgba(91,142,245,.7);height:13%"></div><div class="fb" style="background:rgba(251,191,36,.7);height:13%"></div></div><div class="fine-bar-lbl">Невывоз</div><div class="fine-bar-val">33 / 32 тыс.</div></div>
+        <div style="display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding-bottom:20px"><div style="display:flex;align-items:center;gap:5px;font-size:10px;color:var(--tx3)"><div style="width:8px;height:8px;border-radius:2px;background:rgba(91,142,245,.7)"></div>Март</div><div style="display:flex;align-items:center;gap:5px;font-size:10px;color:var(--tx3)"><div style="width:8px;height:8px;border-radius:2px;background:rgba(251,191,36,.7)"></div>Апрель</div></div>
+      </div>
+    </div>
+    <div class="fine-card fines-det">
+      <div class="fine-title">Удержания по браку и возмещения WB</div>
+      <div class="fine-months"><div class="fine-m"><div class="fine-m-lbl">Удержания март</div><div class="fine-m-val" style="color:var(--rd)">404 686 ₽</div></div><div class="fine-arrow" style="color:var(--rd)">→</div><div class="fine-m"><div class="fine-m-lbl">Удержания апрель</div><div class="fine-m-val" style="color:var(--rd)">429 303 ₽</div></div></div>
+      <span class="fine-delta ddn" style="margin-bottom:10px;display:inline-flex">▲ +6.1% — удержания растут</span>
+      <div style="display:flex;gap:16px;margin-top:8px"><div style="flex:1"><div style="font-size:10px;color:var(--tx3);margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em">Возмещения WB</div><div style="display:flex;align-items:center;gap:8px"><div style="flex:1"><div style="height:8px;border-radius:4px;background:rgba(52,211,153,.25);overflow:hidden;margin-bottom:3px"><div style="height:100%;width:98.8%;background:rgba(52,211,153,.7);border-radius:4px"></div></div><div style="font-size:10px;color:var(--tx3)">Март · 399 865 ₽</div></div><div style="font-size:14px;font-weight:700;color:var(--gn)">98.8%</div></div><div style="display:flex;align-items:center;gap:8px;margin-top:6px"><div style="flex:1"><div style="height:8px;border-radius:4px;background:rgba(248,113,113,.15);overflow:hidden;margin-bottom:3px"><div style="height:100%;width:17.3%;background:rgba(248,113,113,.7);border-radius:4px"></div></div><div style="font-size:10px;color:var(--tx3)">Апрель · 74 283 ₽</div></div><div style="font-size:14px;font-weight:700;color:var(--rd)">17.3%</div></div></div></div>
+      <div style="margin-top:10px;background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.2);border-radius:8px;padding:7px 10px"><div style="font-size:12px;font-weight:700;color:var(--rd);margin-bottom:2px">⚠ Кассовый провал апреля</div><div style="font-size:11px;color:var(--tx2)">Возмещения упали с 400 до 74 тыс. ₽ (−81.4%) — потерянная выручка −325 тыс. ₽</div></div>
+    </div>
+  </div>
+  <div class="sec-label">Операционные показатели</div>
+  <div class="krow k6">
+    <div class="kpi"><div class="klabel">Рейсов</div><div class="kval">398</div><div class="ksub">Апр. · <span class="delta ddn">▼ −5.7%</span></div></div>
+    <div class="kpi"><div class="klabel">Посылок (шк.)</div><div class="kval">523 060</div><div class="ksub"><span class="delta ddn">▼ −8.2%</span></div></div>
+    <div class="kpi"><div class="klabel">Пробег, км</div><div class="kval">77 276</div><div class="ksub"><span class="delta ddn">▲ +14.4%</span></div></div>
+    <div class="kpi"><div class="klabel">Выручка / рейс</div><div class="kval" style="color:var(--gn)">11 378 ₽</div><div class="ksub"><span class="delta dup">▲ +17.8%</span></div></div>
+    <div class="kpi"><div class="klabel">ГСМ / рейс</div><div class="kval" style="color:var(--am)">1 216 ₽</div><div class="ksub"><span class="delta ddn">▲ +45.2%</span></div></div>
+    <div class="kpi"><div class="klabel">Маржа / рейс</div><div class="kval" style="color:var(--rd)">−1 692 ₽</div><div class="ksub">Март: −493 · <span class="delta ddn">в 3.4×</span></div></div>
+  </div>
+  <div class="cgrid g2" style="margin-bottom:14px">
+    <div class="cc"><div class="ctitle">Выручка и финансовый результат</div><div class="csub">Метод начисления · март и апрель 2026</div><div class="leg"><div class="li"><div class="ls" style="background:#5b8ef5"></div>Выручка</div><div class="li"><div class="ls" style="background:#2dd4bf"></div>Ком. прибыль</div><div class="li"><div class="ls" style="background:#f87171"></div>Убыток</div></div><div class="cw" style="height:220px"><canvas id="cPL" role="img" aria-label="Выручка и убыток март-апрель"></canvas></div></div>
+    <div class="cc"><div class="ctitle">Структура расходов — Апрель 2026</div><div class="csub">Доля каждой статьи в объёме затрат</div><div class="cw" style="height:252px"><canvas id="cDonut" role="img" aria-label="Структура расходов апрель 2026"></canvas></div></div>
+  </div>
+  <div class="cgrid g2">
+    <div class="cc"><div class="ctitle">Факторы стоимости рейса</div><div class="csub">Средние значения на 1 рейс, ₽ · Март vs Апрель</div><div class="leg"><div class="li"><div class="ls" style="background:#5b8ef5"></div>Март 26</div><div class="li"><div class="ls" style="background:#fbbf24"></div>Апрель 26</div></div><div class="cw" style="height:200px"><canvas id="cTrip" role="img" aria-label="Факторы стоимости рейса"></canvas></div></div>
+    <div class="cc"><div class="ctitle">Штрафы, удержания, возмещения</div><div class="csub">Сравнение потоков по месяцам, ₽</div><div class="leg"><div class="li"><div class="ls" style="background:#5b8ef5"></div>Март 26</div><div class="li"><div class="ls" style="background:#fbbf24"></div>Апрель 26</div></div><div class="cw" style="height:200px"><canvas id="cFinesChart" role="img" aria-label="Штрафы удержания возмещения WB"></canvas></div></div>
+  </div>
+</div>
+
+<div id="page-pnl" class="page">
+  <div class="ptitle">P&L и анализ расходов</div>
+  <div class="psub">Детализация по статьям и распределительным центрам</div>
+  <div class="cgrid" style="margin-bottom:14px">
+    <div class="cc"><div class="ctitle">Сравнение расходных статей (без ЗП)</div><div class="csub">Март vs Апрель 2026, ₽</div><div class="leg"><div class="li"><div class="ls" style="background:#5b8ef5"></div>Март 26</div><div class="li"><div class="ls" style="background:#fbbf24"></div>Апрель 26</div></div><div class="cw" style="height:280px"><canvas id="cExpCmp" role="img" aria-label="Сравнение расходных статей"></canvas></div></div>
+  </div>
+  <div class="cgrid g2" style="margin-bottom:14px">
+    <div class="cc"><div class="ctitle">Маржа по РЦ — Март 2026</div><div class="csub">Наёмные vs Свои ТС, ₽</div><div class="cw" style="height:220px"><canvas id="cRCm" role="img" aria-label="Маржа по РЦ март 2026"></canvas></div></div>
+    <div class="cc"><div class="ctitle">Маржа по РЦ — Апрель 2026</div><div class="csub">Наёмные vs Свои ТС, ₽</div><div class="cw" style="height:220px"><canvas id="cRCa" role="img" aria-label="Маржа по РЦ апрель 2026"></canvas></div></div>
+  </div>
+  <div class="cc"><div class="ctitle">P&L по РЦ — полная таблица</div><div class="tblw" style="margin-top:10px"><table><thead><tr><th>РЦ</th><th>Период</th><th>Тип ТС</th><th class="tr">Рейсов</th><th class="tr">Посылок</th><th class="tr">Выручка, ₽</th><th class="tr">Лизинг, ₽</th><th class="tr">ГСМ, ₽</th><th class="tr">ЗП расч., ₽</th><th class="tr">Маржа, ₽</th><th class="tc">Статус</th></tr></thead><tbody id="rcTb"></tbody></table></div></div>
+</div>
+
+<div id="page-drivers" class="page">
+  <div class="ptitle">Анализ водителей — Свои ТС</div>
+  <div class="psub">Все водители на собственных ТС · оба периода · 100% убыточны</div>
+  <div class="cgrid g2" style="margin-bottom:14px">
+    <div class="cc"><div class="ctitle">Итоговый убыток по водителям (Топ-10)</div><div class="csub">Собственные ТС · оба периода, ₽</div><div class="cw" style="height:310px"><canvas id="cDLoss" role="img" aria-label="Топ-10 убыточных водителей"></canvas></div></div>
+    <div class="cc"><div class="ctitle">Штрафы WB / Выручка — проблемные водители</div><div class="csub">Норма ≤ 5% · Красный — критически высокие штрафы</div><div class="cw" style="height:310px"><canvas id="cDFine" role="img" aria-label="Доля штрафов WB в выручке"></canvas></div></div>
+  </div>
+  <div class="cc"><div class="ctitle">Полная таблица водителей на своих ТС</div><div class="tblw" style="margin-top:10px"><table><thead><tr><th>#</th><th>Водитель</th><th class="tr">Рейсов</th><th class="tr">Посылок</th><th class="tr">Выручка, ₽</th><th class="tr">ЗП расч., ₽</th><th class="tr">Маржа, ₽</th><th class="tr">Марж./рейс</th><th class="tr">Штрафы WB</th><th class="tc">Статус</th></tr></thead><tbody id="drvTb"></tbody></table></div></div>
+</div>
+
+<div id="page-defects" class="page">
+  <div class="ptitle">Удержания и анализ брака</div>
+  <div class="psub">Сравнение метода начисления и кассового · штрафы WB по типам</div>
+  <div class="krow k4">
+    <div class="kpi"><div class="klabel">Удержания (нач.) март</div><div class="kval" style="color:var(--rd)">404 686 ₽</div><div class="ksub">1 744 претензии</div></div>
+    <div class="kpi"><div class="klabel">Удержания (нач.) апрель</div><div class="kval" style="color:var(--rd)">429 303 ₽</div><div class="ksub">1 464 претензии · <span class="delta ddn">+6.1%</span></div></div>
+    <div class="kpi"><div class="klabel">Возмещения WB март</div><div class="kval" style="color:var(--gn)">399 865 ₽</div><div class="ksub">Покрытие: 98.8%</div></div>
+    <div class="kpi"><div class="klabel">Возмещения WB апрель</div><div class="kval" style="color:var(--am)">74 283 ₽</div><div class="ksub"><span class="delta ddn">▼ −81.4%</span> · 17.3%</div></div>
+  </div>
+  <div class="cgrid g2" style="margin-bottom:14px">
+    <div class="cc"><div class="ctitle">Виды брака — пузырьковая диаграмма</div><div class="csub">X — кол-во случаев · Y — ср. сумма удержания · Размер — общая сумма</div><div class="cw" style="height:300px"><canvas id="cDefBub" role="img" aria-label="Пузырьковая диаграмма видов брака"></canvas></div></div>
+    <div class="cc"><div class="ctitle">Топ видов брака по сумме удержаний, ₽</div><div class="csub">Оба периода · топ-9</div><div class="cw" style="height:300px"><canvas id="cDefBar" role="img" aria-label="Удержания по видам брака"></canvas></div></div>
+  </div>
+  <div class="cgrid g2">
+    <div class="cc"><div class="ctitle">Динамика брака: Март → Апрель</div><div class="csub">Сравнение по видам, ₽</div><div class="leg"><div class="li"><div class="ls" style="background:#5b8ef5"></div>Март</div><div class="li"><div class="ls" style="background:#f87171"></div>Апрель</div></div><div class="cw" style="height:240px"><canvas id="cDefCmp" role="img" aria-label="Сравнение брака март-апрель"></canvas></div></div>
+    <div class="cc"><div class="ctitle">Штрафы WB по типам нарушений</div><div class="csub">Кассовый метод · март vs апрель</div><div class="leg"><div class="li"><div class="ls" style="background:#5b8ef5"></div>Март</div><div class="li"><div class="ls" style="background:#f87171"></div>Апрель</div></div><div class="cw" style="height:240px"><canvas id="cWBFines" role="img" aria-label="Штрафы WB по типам нарушений"></canvas></div></div>
+  </div>
+</div>
+
+<div id="page-recs" class="page">
+  <div class="ptitle">Рекомендации и план действий</div>
+  <div class="psub">На основе данных март–апрель 2026 · с распределением ответственности по должностям</div>
+  <div class="viab-box"><div class="viab-verdict">✅ ВЕРДИКТ: ПРОЕКТ ЖИЗНЕСПОСОБЕН</div><div class="viab-title">Проект имеет право на жизнь — при одном ключевом условии</div><div class="viab-text">Наёмные ТС приносят прибыль <strong style="color:var(--gn)">+311 978 ₽</strong> за два месяца. Собственные — убыток <strong style="color:var(--rd)">−833 935 ₽</strong>. Это не проблема рынка или платформы WB — выручка растёт (+11.1%), платформа платит. Бизнес-модель с наёмными ТС уже работает. Нужно зафиксировать это как стратегический вектор и последовательно переводить рейсы с убыточных собственных ТС на наёмные.</div><div class="viab-cond"><span class="viab-tag">Переход на наёмный автопарк</span><span class="viab-tag">KPI-система для водителей</span><span class="viab-tag">Ежедневный контроль удержаний WB</span><span class="viab-tag">Оптимизация маршрутов</span><span class="viab-tag">Снижение брака по сколам</span></div></div>
+  <div class="rgrid">
+    <div class="rc crit"><div class="rhead"><div class="rico crit">🚨</div><div><div class="rpri crit">Критический · действовать немедленно</div></div></div><div class="rtitle">Перевод рейсов с собственных ТС на наёмные</div><div class="rtext">Омск свои: −307 тыс. за 2 мес. Бийск свои: −366 тыс. Лизинг 34.6% + ГСМ 18.4% выручки. Наёмные прибыльны везде: +172/+72 тыс. и +19/+47 тыс. Каждый рейс, переданный наёмнику → +3 000–4 000 ₽ маржи.</div><div class="role-box"><div class="role-hd"><span class="role-badge">ИП / Руководитель</span><span class="role-name">Смирнова Т.И.</span></div><div class="role-action">Заморозить наращивание собственного автопарка</div><div class="role-action">Аудит каждого лизингового договора: выкуп / субаренда / возврат</div><div class="role-action">KPI: доля наёмных рейсов ≥ 70% к концу квартала</div></div><div class="role-box"><div class="role-hd"><span class="role-badge">Операционный менеджер</span><span class="role-name">Логист / диспетчер</span></div><div class="role-action">Еженедельный план рейсов с приоритетом наёмных ТС</div><div class="role-action">Реестр ТС: рейсов / маржа / простои по каждой единице</div></div><div class="improw"><div class="impi"><div class="implbl">Потенциал экономии</div><div class="impval green">+300–500 тыс./мес.</div></div><div class="impi"><div class="implbl">Горизонт выхода в 0</div><div class="impval amber">1–3 месяца</div></div></div></div>
+    <div class="rc crit"><div class="rhead"><div class="rico crit">⚠️</div><div><div class="rpri crit">Критический · действовать немедленно</div></div></div><div class="rtitle">KPI-система для убыточных водителей на своих ТС</div><div class="rtext">Топ-5 водителей: −465 тыс. ₽. Логинов — штрафы 33.3%, Профатилов — 35.4%. Жантасов (7.4%) и Григорян (8.5%) — хроническая убыточность при высокой частоте рейсов.</div><div class="role-box"><div class="role-hd"><span class="role-badge">Операционный менеджер</span><span class="role-name">Логист / диспетчер</span></div><div class="role-action">Разбор с каждым проблемным водителем по данным реестра</div><div class="role-action">Регламент: штрафы &gt;5% → предупреждение; &gt;10% → отстранение</div><div class="role-action">Еженедельный отчёт: маржа/рейс и штрафы по каждому водителю</div></div><div class="role-box"><div class="role-hd"><span class="role-badge">ИП / Руководитель</span><span class="role-name">Смирнова Т.И.</span></div><div class="role-action">Утвердить регламент депремирования при превышении порога штрафов</div><div class="role-action">Рассмотреть замену Логинова и Профатилова</div></div><div><span class="rmtag">Убыток топ-5: −465 тыс. ₽</span><span class="rmtag">Логинов: 33.3%</span></div></div>
+    <div class="rc hi"><div class="rhead"><div class="rico hi">📋</div><div><div class="rpri hi">Высокий приоритет · удержания WB</div></div></div><div class="rtitle">Ежедневная работа с возмещениями WB</div><div class="rtext">Март: покрытие 98.8% (399 865 ₽). Апрель: только 17.3% (74 283 ₽). Провал −325 тыс. ₽. Возмещения не приходят сами — нужны апелляции в течение 10–14 дней с момента удержания.</div><div class="role-box"><div class="role-hd"><span class="role-badge">Специалист по претензиям WB</span><span class="role-name">Менеджер по платформе</span></div><div class="role-action">Ежедневно утром — проверка ЛК WB на новые удержания</div><div class="role-action">Фиксировать каждое удержание: дата, сумма, водитель, тип</div><div class="role-action">Апелляция в WB — не позднее 48 часов с момента удержания</div><div class="role-action">Цель: покрытие возмещениями ≥ 60% начисленных удержаний</div></div><div><span class="rmtag">Провал апрель: −325 тыс. ₽</span></div></div>
+    <div class="rc hi"><div class="rhead"><div class="rico hi">⛽</div><div><div class="rpri hi">Высокий приоритет · маршруты</div></div></div><div class="rtitle">Оптимизация маршрутов — ГСМ растёт быстрее пробега</div><div class="rtext">Пробег +21.2%, ГСМ +45.2%. Посылок стало меньше. «Больше ездим — меньше везём — больше тратим». Нерациональные маршруты и пустые прогоны.</div><div class="role-box"><div class="role-hd"><span class="role-badge">Операционный менеджер</span><span class="role-name">Логист / диспетчер</span></div><div class="role-action">Пересмотреть маршруты: точки доставки на км пробега</div><div class="role-action">Норма: &gt;200 км/рейс → расследование причины</div><div class="role-action">Объединять рейсы с загрузкой &lt;1 000 шк. с соседними маршрутами</div><div class="role-action">Цель ГСМ/рейс: ≤ 950 ₽</div></div><div><span class="rmtag">ГСМ апрель: +130 тыс. ₽</span></div></div>
+    <div class="rc strat"><div class="rhead"><div class="rico strat">📦</div><div><div class="rpri strat">Стратегический · снижение брака</div></div></div><div class="rtitle">Сколы и трещины — 23.8% удержаний, единственный растущий вид</div><div class="rtext">670 случаев, 151 123 ₽. В апреле вырос +8%. Причина — неправильная погрузка хрупких товаров.</div><div class="role-box"><div class="role-hd"><span class="role-badge">Менеджер по качеству</span><span class="role-name">Старший водитель / бригадир РЦ</span></div><div class="role-action">Инструктаж: стандарты погрузки хрупких товаров</div><div class="role-action">Защитные прокладки в ТС Бийска (наибольший % сколов)</div><div class="role-action">Фотофиксация загрузки рейсов с риском по сколам</div><div class="role-action">Цель следующего месяца: ≤ 280 случаев (−15%)</div></div><div><span class="rmtag">151 123 ₽ / 2 мес.</span><span class="rmtag">670 случаев</span></div></div>
+    <div class="rc strat"><div class="rhead"><div class="rico strat">🏢</div><div><div class="rpri strat">Стратегический · финансовый</div></div></div><div class="rtitle">Аудит лизингового портфеля собственных ТС</div><div class="rtext">Лизинг +38.6% при −5.7% рейсов. Стоимость лизинга/рейс: 1 144 → 1 681 ₽. Каждое простаивающее ТС ежедневно сжигает деньги.</div><div class="role-box"><div class="role-hd"><span class="role-badge">Финансовый контролёр</span><span class="role-name">Финансовый менеджер / Бухгалтер</span></div><div class="role-action">Таблица: каждое ТС → рейсов → выручка → лизинг → маржа</div><div class="role-action">ТС с маржой &lt; 0 → выкуп / субаренда / возврат</div><div class="role-action">Еженедельный контроль кассового потока WB</div><div class="role-action">Алерт при отклонении любой статьи расходов &gt;10% от плана</div></div><div><span class="rmtag">+187 тыс. ₽/мес. к марту</span></div></div>
+    <div class="rc opp rful"><div class="rhead"><div class="rico opp">💡</div><div><div class="rpri opp">Возможность · масштабирование успешной модели</div></div></div><div class="rtitle">Масштабировать наёмную модель: лучшие водители + еженедельный мониторинг + система «светофор»</div><div class="rtext">P737OT55 (+84 тыс.), C938TT55 (+61 тыс., 86 рейсов), T120EO55 (+53 тыс., 83 рейса) — стабильно прибыльны при высокой нагрузке. Модель работает. Задача — тиражировать её.</div><div class="cgrid g2" style="margin-top:12px;gap:10px"><div class="role-box"><div class="role-hd"><span class="role-badge">ИП / Руководитель</span><span class="role-name">Смирнова Т.И.</span></div><div class="role-action">Утвердить стратегию: «наёмные ТС — основная модель, свои — исключение»</div><div class="role-action">Ввести еженедельный управленческий отчёт: маржа по всем ТС и водителям</div><div class="role-action">Целевой горизонт выхода на безубыточность — 2–3 месяца</div></div><div class="role-box"><div class="role-hd"><span class="role-badge">Операционный менеджер</span><span class="role-name">Логист / диспетчер</span></div><div class="role-action">Расширять пул надёжных наёмных водителей (приоритет — лучшим по марже)</div><div class="role-action">Система «светофор»: 🟢 &gt;0 / 🟡 &lt;−500 / 🔴 &lt;−2000 ₽/рейс</div><div class="role-action">Аномалии выявлять за неделю, а не за месяц</div></div></div><div class="improw" style="margin-top:14px"><div class="impi"><div class="implbl">Наёмные: маржа итого</div><div class="impval green">+311 978 ₽</div></div><div class="impi"><div class="implbl">Свои ТС: убыток итого</div><div class="impval red">−833 935 ₽</div></div><div class="impi"><div class="implbl">Разница на рейс</div><div class="impval amber">~3 000–4 000 ₽</div></div><div class="impi"><div class="implbl">Горизонт выхода в 0</div><div class="impval amber">2–3 месяца</div></div><div class="impi"><div class="implbl">Потенциал/мес.</div><div class="impval green">+300–500 тыс. ₽</div></div></div></div>
+  </div>
+</div>
+
+<script>
+const F=v=>new Intl.NumberFormat('ru-RU').format(Math.round(v));
+const K=v=>(v<0?'-':'')+Math.abs(v/1000).toFixed(0)+' тыс';
+const TC='#c2c9db',GC='rgba(255,255,255,0.07)';
+const CO={bl:'#5b8ef5',gn:'#34d399',rd:'#f87171',am:'#fbbf24',tl:'#2dd4bf',pu:'#a78bfa',gy:'#626a82'};
+Chart.defaults.color=TC;Chart.defaults.borderColor=GC;
+new Chart(document.getElementById('cPL'),{type:'bar',data:{labels:['Март 26','Апрель 26'],datasets:[{label:'Выручка',data:[4076844,4528299],backgroundColor:'rgba(91,142,245,.8)'},{label:'Ком.прибыль',data:[3792746,4353583],backgroundColor:'rgba(45,212,191,.7)'},{label:'Убыток',data:[-208252,-673547],backgroundColor:'rgba(248,113,113,.85)'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+F(ctx.parsed.y)+' ₽'}}},scales:{x:{ticks:{color:TC},grid:{color:GC}},y:{ticks:{color:TC,font:{size:11},callback:v=>(v<0?'-':'')+(Math.abs(v)/1e6).toFixed(1)+' млн'},grid:{color:GC}}}}});
+new Chart(document.getElementById('cDonut'),{type:'doughnut',data:{labels:['ЗП водителей','Резерв 10%','Лизинг','ГСМ','Удержания','Комиссия 7%','Сортировка','Содерж.ТС','Управл.'],datasets:[{data:[2379800,452830,669200,483841,429303,316981,166000,117116,86341],backgroundColor:[CO.bl,CO.rd,CO.am,CO.tl,CO.pu,'#f97316',CO.gy,CO.gn,'#94a3b8'],borderWidth:1,borderColor:'#363c4a'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:true,position:'right',labels:{color:TC,font:{size:11},boxWidth:10,padding:7}},tooltip:{callbacks:{label:ctx=>' '+ctx.label+': '+F(ctx.parsed)+' ₽ ('+(ctx.parsed/4529000*100).toFixed(1)+'%)'}}}}});
+new Chart(document.getElementById('cTrip'),{type:'bar',data:{labels:['Выручка','ЗП','Лизинг','ГСМ','Маржа'],datasets:[{label:'Март',data:[9661,5220,1144,837,-493],backgroundColor:'rgba(91,142,245,.75)'},{label:'Апрель',data:[11378,5979,1681,1216,-1692],backgroundColor:'rgba(251,191,36,.75)'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+F(ctx.parsed.y)+' ₽'}}},scales:{x:{ticks:{color:TC,font:{size:11}},grid:{color:GC}},y:{ticks:{color:TC,font:{size:11},callback:v=>(v<0?'-':'')+Math.abs(v).toLocaleString('ru')},grid:{color:GC}}}}});
+new Chart(document.getElementById('cFinesChart'),{type:'bar',data:{labels:['Штрафы WB\n(касс.)','Удержания\nпо браку','Возмещения\nWB','Чистые\nпотери'],datasets:[{label:'Март',data:[282178,404686,399865,-117687],backgroundColor:'rgba(91,142,245,.75)'},{label:'Апрель',data:[164619,429303,74283,90337],backgroundColor:'rgba(251,191,36,.75)'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+F(ctx.parsed.y)+' ₽'}}},scales:{x:{ticks:{color:TC,font:{size:10},maxRotation:0},grid:{color:GC}},y:{ticks:{color:TC,font:{size:11},callback:K},grid:{color:GC}}}}});
+new Chart(document.getElementById('cExpCmp'),{type:'bar',data:{labels:['Комиссия 7%','Резерв 10%','Лизинг','ГСМ','Содерж.ТС','Сортировка','Управл.','Удержания'],datasets:[{label:'Март',data:[285379,407684,482653,353312,65118,109000,90000,404686],backgroundColor:'rgba(91,142,245,.75)'},{label:'Апрель',data:[316981,452830,669200,483841,117116,166000,86341,429303],backgroundColor:'rgba(251,191,36,.75)'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+F(ctx.parsed.y)+' ₽'}}},scales:{x:{ticks:{color:TC,font:{size:11},maxRotation:20},grid:{color:GC}},y:{ticks:{color:TC,font:{size:11},callback:K},grid:{color:GC}}}}});
+const rcD=[{rc:'Барнаул Попова',m:'Март 26',t:'наёмные',tr:32,p:63368,rev:635975,liz:0,gsm:0,zp:416800,mg:-21094},{rc:'Барнаул Попова',m:'Март 26',t:'свои',tr:14,p:29119,rev:320502,liz:80885,gsm:113977,zp:155680,mg:-137770},{rc:'Бийск',m:'Март 26',t:'наёмные',tr:27,p:52028,rev:739899,liz:0,gsm:0,zp:537500,mg:19169},{rc:'Бийск',m:'Март 26',t:'свои',tr:13,p:20333,rev:359335,liz:143601,gsm:102787,zp:122200,mg:-126971},{rc:'Омск',m:'Март 26',t:'наёмные',tr:164,p:210630,rev:1063569,liz:0,gsm:0,zp:605600,mg:172417},{rc:'Омск',m:'Март 26',t:'свои',tr:172,p:194341,rev:957562,liz:258167,gsm:136548,zp:365250,mg:-109182},{rc:'Бийск',m:'Апрель 26',t:'наёмные',tr:54,p:86702,rev:1550497,liz:0,gsm:0,zp:1062400,mg:46686},{rc:'Бийск',m:'Апрель 26',t:'свои',tr:47,p:78789,rev:1328659,liz:299804,gsm:362635,zp:432400,mg:-239272},{rc:'Омск',m:'Апрель 26',t:'наёмные',tr:126,p:154749,rev:735442,liz:0,gsm:0,zp:497200,mg:71700},{rc:'Омск',m:'Апрель 26',t:'свои',tr:171,p:202820,rev:913701,liz:369396,gsm:121206,zp:387800,mg:-197640}];
+const rcTb=document.getElementById('rcTb');
+rcD.forEach(r=>{rcTb.innerHTML+=`<tr><td>${r.rc}</td><td>${r.m}</td><td><span class="pill ${r.t==='наёмные'?'pb':'py'}">${r.t}</span></td><td class="tr">${r.tr}</td><td class="tr">${F(r.p)}</td><td class="tr">${F(r.rev)}</td><td class="tr">${r.liz>0?F(r.liz):'—'}</td><td class="tr">${r.gsm>0?F(r.gsm):'—'}</td><td class="tr">${F(r.zp)}</td><td class="tr ${r.mg>=0?'pos':'neg'}">${F(r.mg)}</td><td class="tc"><span class="pill ${r.mg>=0?'pg':'pr'}">${r.mg>=0?'Прибыль':'Убыток'}</span></td></tr>`;});
+const rcMV=[-21094,-137770,19169,-126971,172417,-109182];
+new Chart(document.getElementById('cRCm'),{type:'bar',data:{labels:['Барнаул наём.','Барнаул свои','Бийск наём.','Бийск свои','Омск наём.','Омск свои'],datasets:[{data:rcMV,backgroundColor:rcMV.map(v=>v>=0?'rgba(52,211,153,.75)':'rgba(248,113,113,.75)')}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+F(ctx.parsed.y)+' ₽'}}},scales:{x:{ticks:{color:TC,font:{size:10},maxRotation:20},grid:{color:GC}},y:{ticks:{color:TC,font:{size:11},callback:v=>(v<0?'-':'')+Math.abs(v/1000).toFixed(0)+' тыс'},grid:{color:GC}}}}});
+const rcAV=[46686,-239272,71700,-197640];
+new Chart(document.getElementById('cRCa'),{type:'bar',data:{labels:['Бийск наём.','Бийск свои','Омск наём.','Омск свои'],datasets:[{data:rcAV,backgroundColor:rcAV.map(v=>v>=0?'rgba(52,211,153,.75)':'rgba(248,113,113,.75)')}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+F(ctx.parsed.y)+' ₽'}}},scales:{x:{ticks:{color:TC,font:{size:11}},grid:{color:GC}},y:{ticks:{color:TC,font:{size:11},callback:v=>(v<0?'-':'')+Math.abs(v/1000).toFixed(0)+' тыс'},grid:{color:GC}}}}});
+const DRV=[{n:'Алмаз Денис Витальевич',tr:23,p:41926,rev:676890,zp:216200,mg:-148511,mpt:-6457,fr:0.03951},{n:'Васильев Михаил Артемович',tr:10,p:20906,rev:241124,zp:119380,mg:-97442,mpt:-9744,fr:0.08376},{n:'Кулагин Сергей Александрович',tr:73,p:73272,rev:363230,zp:155550,mg:-82154,mpt:-1125,fr:0.00997},{n:'Медведев Артем Николаевич',tr:14,p:22212,rev:372339,zp:131600,mg:-72604,mpt:-5186,fr:0.00208},{n:'Сорокин Алексей Витальевич',tr:8,p:14827,rev:218443,zp:75200,mg:-66584,mpt:-8323,fr:0.04817},{n:'Знов Артем Владимирович',tr:11,p:16004,rev:310303,zp:94000,mg:-61250,mpt:-5568,fr:0.03392},{n:'Жантасов Дамир Анарович',tr:65,p:77948,rev:366070,zp:143750,mg:-56274,mpt:-866,fr:0.07427},{n:'Коломиец Алексей Вяч.',tr:4,p:8213,rev:79378,zp:36300,mg:-40328,mpt:-10082,fr:0.1135},{n:'Григорян Валерий Степанович',tr:33,p:38369,rev:195090,zp:71550,mg:-33133,mpt:-1004,fr:0.08497},{n:'Тытенок Станислав Олегович',tr:66,p:75347,rev:372535,zp:144100,mg:-28325,mpt:-429,fr:0.02714},{n:'Логинов Данил Александрович',tr:8,p:11518,rev:40595,zp:18800,mg:-25660,mpt:-3208,fr:0.3326},{n:'Гончаренко Максим Сергеевич',tr:4,p:4153,rev:110020,zp:37600,mg:-17295,mpt:-4324,fr:0.1060},{n:'Гордеев Максим Алексеевич',tr:9,p:10340,rev:47184,zp:20200,mg:-17029,mpt:-1892,fr:0.1319},{n:'Шарипов Ильяс Жаксылыкович',tr:12,p:14727,rev:58953,zp:28200,mg:-15932,mpt:-1328,fr:0.0814},{n:'Тумашов Данила Николаевич',tr:7,p:9043,rev:33654,zp:15450,mg:-12345,mpt:-1764,fr:0.0938},{n:'Шмигилев Илья Дмитриевич',tr:12,p:15693,rev:64276,zp:25850,mg:-11426,mpt:-952,fr:0.0799},{n:'Омаров Курмет Кайратович',tr:25,p:30444,rev:137077,zp:53050,mg:-3630,mpt:-145,fr:0.02953},{n:'Кайпбергенов Арстан Б.',tr:5,p:6386,rev:29106,zp:11750,mg:-1732,mpt:-346,fr:0.00588},{n:'Абубекеров Джамалудин Т.',tr:4,p:4757,rev:21970,zp:9400,mg:-743,mpt:-186,fr:0.02243},{n:'Профатилов Николай Васильевич',tr:2,p:2552,rev:8936,zp:4700,mg:-5287,mpt:-2644,fr:0.3535},{n:'Скачков Михаил Сергеевич',tr:9,p:11990,rev:52441,zp:21150,mg:-6423,mpt:-714,fr:0.0542},{n:'Губанков Данил Владимирович',tr:13,p:14775,rev:80147,zp:29550,mg:-6729,mpt:-518,fr:0.02833}];
+const t10=DRV.slice(0,10);
+new Chart(document.getElementById('cDLoss'),{type:'bar',indexAxis:'y',data:{labels:t10.map(d=>d.n.split(' ').slice(0,2).join(' ')),datasets:[{data:t10.map(d=>d.mg),backgroundColor:t10.map(d=>d.fr>0.08?'rgba(248,113,113,.8)':'rgba(251,191,36,.75)')}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+F(ctx.parsed.x)+' ₽'}}},scales:{y:{ticks:{color:TC,font:{size:11}},grid:{color:GC}},x:{ticks:{color:TC,font:{size:11},callback:v=>(v<0?'-':'')+Math.abs(v/1000).toFixed(0)+' тыс'},grid:{color:GC}}}}});
+const hF=DRV.filter(d=>d.fr>0.03).sort((a,b)=>b.fr-a.fr).slice(0,10);
+new Chart(document.getElementById('cDFine'),{type:'bar',indexAxis:'y',data:{labels:hF.map(d=>d.n.split(' ').slice(0,2).join(' ')),datasets:[{data:hF.map(d=>+(d.fr*100).toFixed(1)),backgroundColor:hF.map(d=>d.fr>0.08?'rgba(248,113,113,.8)':'rgba(251,191,36,.7)')}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' штрафы: '+ctx.parsed.x.toFixed(1)+'% выручки'}}},scales:{y:{ticks:{color:TC,font:{size:11}},grid:{color:GC}},x:{min:0,max:40,ticks:{color:TC,callback:v=>v+'%'},grid:{color:GC}}}}});
+const dTb=document.getElementById('drvTb');
+DRV.forEach((d,i)=>{const pb=d.fr>0.08?`<span class="pill pr">штрафы ${(d.fr*100).toFixed(1)}%</span>`:d.fr>0.03?`<span class="pill py">штрафы ${(d.fr*100).toFixed(1)}%</span>`:`<span class="pill pg">норма</span>`;dTb.innerHTML+=`<tr><td style="color:var(--tx3)">${i+1}</td><td>${d.n}</td><td class="tr">${d.tr}</td><td class="tr">${F(d.p)}</td><td class="tr">${F(d.rev)}</td><td class="tr">${F(d.zp)}</td><td class="tr neg">${F(d.mg)}</td><td class="tr neg">${F(d.mpt)}</td><td class="tr">${(d.fr*100).toFixed(1)}%</td><td class="tc">${pb}</td></tr>`;});
+const DEF=[{n:'Сколы/трещины',c:670,t:151123,m3:72611,m4:78512},{n:'Потертости',c:240,t:104762,m3:58202,m4:46560},{n:'Пыль/грязь',c:229,t:80987,m3:48637,m4:32350},{n:'Разлит',c:570,t:66453,m3:39109,m4:27344},{n:'Деформация',c:324,t:66039,m3:41017,m4:25022},{n:'Упаковка',c:368,t:47393,m3:29478,m4:17915},{n:'Хим.пятна',c:114,t:35568,m3:15212,m4:20356},{n:'Разбит',c:171,t:30291,m3:18451,m4:11840},{n:'Масло/краска',c:88,t:29584,m3:13496,m4:16088}];
+const dC=['rgba(248,113,113,.6)','rgba(251,191,36,.6)','rgba(251,191,36,.5)','rgba(248,113,113,.5)','rgba(167,139,250,.55)','rgba(91,142,245,.55)','rgba(45,212,191,.55)','rgba(248,113,113,.4)','rgba(96,106,120,.55)'];
+const dB=[CO.rd,CO.am,CO.am,CO.rd,CO.pu,CO.bl,CO.tl,CO.rd,CO.gy];
+const mT=151123;
+new Chart(document.getElementById('cDefBub'),{type:'bubble',data:{datasets:DEF.map((d,i)=>({label:d.n,data:[{x:d.c,y:Math.round(d.t/d.c),r:Math.max(9,Math.min(50,d.t/mT*46+9))}],backgroundColor:dC[i],borderColor:dB[i],borderWidth:1.5}))},options:{responsive:true,maintainAspectRatio:false,layout:{padding:20},plugins:{legend:{display:true,position:'right',labels:{color:TC,font:{size:11},boxWidth:10,padding:6}},tooltip:{callbacks:{label:ctx=>{const d=DEF[ctx.datasetIndex];return[' '+d.n,' Случаев: '+d.c,' Ср.удержание: '+F(d.t/d.c)+' ₽',' Итого: '+F(d.t)+' ₽'];}}}},scales:{x:{title:{display:true,text:'Количество случаев',color:TC,font:{size:11}},ticks:{color:TC},grid:{color:GC},min:0,max:750},y:{title:{display:true,text:'Ср. сумма удержания, ₽',color:TC,font:{size:11}},ticks:{color:TC,callback:v=>F(v)},grid:{color:GC},min:0,max:600}}}});
+new Chart(document.getElementById('cDefBar'),{type:'bar',indexAxis:'y',data:{labels:DEF.map(d=>d.n),datasets:[{data:DEF.map(d=>d.t),backgroundColor:dC,borderColor:dB,borderWidth:1}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+F(ctx.parsed.x)+' ₽'}}},scales:{y:{ticks:{color:TC,font:{size:11}},grid:{color:GC}},x:{ticks:{color:TC,font:{size:11},callback:K},grid:{color:GC}}}}});
+new Chart(document.getElementById('cDefCmp'),{type:'bar',data:{labels:DEF.map(d=>d.n),datasets:[{label:'Март',data:DEF.map(d=>d.m3),backgroundColor:'rgba(91,142,245,.7)'},{label:'Апрель',data:DEF.map(d=>d.m4),backgroundColor:'rgba(248,113,113,.7)'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+F(ctx.parsed.y)+' ₽'}}},scales:{x:{ticks:{color:TC,font:{size:10},maxRotation:25},grid:{color:GC}},y:{ticks:{color:TC,font:{size:11},callback:K},grid:{color:GC}}}}});
+new Chart(document.getElementById('cWBFines'),{type:'bar',data:{labels:['Опоздание/неотметка','Невывоз возврата'],datasets:[{label:'Март',data:[249428,32749],backgroundColor:'rgba(91,142,245,.75)'},{label:'Апрель',data:[123086,31534],backgroundColor:'rgba(248,113,113,.75)'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+F(ctx.parsed.y)+' ₽'}}},scales:{x:{ticks:{color:TC,font:{size:11}},grid:{color:GC}},y:{ticks:{color:TC,font:{size:11},callback:K},grid:{color:GC}}}}});
+function go(n,b){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+n).classList.add('active');b.classList.add('active')}
+</script>
+</body>
+</html>
